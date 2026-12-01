@@ -1,0 +1,31 @@
+services:
+  ralph-server:
+    build: .
+    container_name: ralph-server
+    ports:
+      - "127.0.0.1:8080:8080"  # host loopback only; put a TLS reverse proxy in front
+    env_file:
+      - .env
+    environment:
+      - MAX_CONCURRENT_JOBS=3
+      - RALPH_MAX_RETRIES=5
+      - RALPH_RETRY_DELAY=10
+      - PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1  # Use pre-installed Chromium from image
+    volumes:
+      - workspace:/workspace
+      - logs:/logs
+      - claude-auth:/root/.claude
+      - cargo-registry:/usr/local/cargo/registry    # Persist Rust dependency cache
+      - cargo-git:/usr/local/cargo/git              # Persist Rust git checkouts
+      - npm-cache:/root/.npm                        # Persist npm download cache
+      # Mount your GitHub App private key (if using App auth)
+      - ./ralph-app.pem:/keys/ralph-app.pem:ro
+    restart: unless-stopped
+
+volumes:
+  workspace:
+  logs:
+  claude-auth:
+  cargo-registry:
+  cargo-git:
+  npm-cache:

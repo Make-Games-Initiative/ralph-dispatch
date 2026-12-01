@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ralph Dispatcher</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Logged Out State -->
+      <div id="login-screen" class="screen">
+        <div class="login-card">
+          <h1>Ralph Dispatcher</h1>
+          <p class="subtitle">Dispatch coding tasks to Ralph.</p>
+
+          <div class="login-form">
+            <label for="server-url">Server URL</label>
+            <input
+              type="url"
+              id="server-url"
+              placeholder="https://ralph.example.com"
+            />
+            <button id="login-btn" class="btn-primary">
+              Sign in with GitHub
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Logged In State -->
+      <div id="main-screen" class="screen" style="display: none">
+        <header>
+          <div class="header-left">
+            <h1>Ralph Dispatcher</h1>
+          </div>
+          <div class="header-right">
+            <span
+              id="connection-status"
+              class="status-dot offline"
+              title="Checking..."
+            ></span>
+            <img id="user-avatar" class="avatar" src="" alt="" />
+            <span id="user-name"></span>
+            <button id="logout-btn" class="btn-secondary">Sign out</button>
+          </div>
+        </header>
+
+        <main>
+          <div class="form-group">
+            <label for="repo-search">Repo</label>
+            <div class="repo-selector">
+              <input type="text" id="repo-search" placeholder="Search repos..." autocomplete="off" />
+              <button id="refresh-repos" class="btn-icon" title="Refresh repos">&#x21bb;</button>
+              <div id="repo-dropdown" class="dropdown hidden"></div>
+            </div>
+            <input type="hidden" id="repo-clone-url" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="task-name">Task Name</label>
+              <input
+                type="text"
+                id="task-name"
+                placeholder="fix-auth-bug"
+              />
+            </div>
+            <div class="form-group flex-1">
+              <label for="branch">Branch</label>
+              <input
+                type="text"
+                id="branch"
+                placeholder="ralph/fix-auth-bug"
+              />
+            </div>
+            <div class="form-group flex-1">
+              <label for="base-branch">Base Branch</label>
+              <div class="branch-selector">
+                <input
+                  type="text"
+                  id="base-branch"
+                  placeholder="Select a repo first..."
+                  autocomplete="off"
+                />
+                <div id="branch-dropdown" class="dropdown hidden"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="prompt-md">PROMPT.md</label>
+            <textarea
+              id="prompt-md"
+              rows="15"
+              placeholder="Paste or drag-drop your PROMPT.md content here..."
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="fix-plan-md">fix_plan.md</label>
+            <textarea
+              id="fix-plan-md"
+              rows="15"
+              placeholder="Paste or drag-drop your fix_plan.md content here..."
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Attachments</label>
+            <div id="drop-zone" class="drop-zone">
+              <p>Drag &amp; drop files here, or</p>
+              <button id="file-picker-btn" class="btn-secondary">
+                Choose files
+              </button>
+              <input type="file" id="file-input" multiple style="display: none" />
+            </div>
+            <div id="attachment-list"></div>
+          </div>
+
+          <button id="dispatch-btn" class="btn-primary btn-dispatch" disabled>
+            Dispatch
+          </button>
+        </main>
+
+        <section id="job-history">
+          <h2>Job History</h2>
+          <div id="jobs-list">
+            <p class="empty-state">No jobs dispatched yet.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
